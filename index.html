@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TERREYA - Frontend & Design</title>
+  <meta name="description" content="Создаю сайты, которые продают. Фронтенд-разработка и премиальный веб-дизайн, чтобы визуально влиять на ваших клиентов и растить конверсию." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #ffffff;
+      --foreground: #111111;
+      --ink: #0a0a0a;
+      --muted: #8d8d8d;
+      --subtle: #b6b6b6;
+      --line: #e6e5e2;
+      --surface: #f1f0ee;
+      --surface-2: #e3e2df;
+      --accent: #b15f2c;
+      --accent-from: #cf8047;
+      --accent-to: #97501f;
+      --hero-from: #ecebe9;
+      --hero-to: #c9c9c9;
+      --radius-pill: 9999px;
+      --radius-card: 2rem;
+      --radius-card-sm: 1.25rem;
+      --radius-control: 0.875rem;
+      --text-watermark: 13rem;
+      --container-shell: 88rem;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+    body { background: var(--background); color: var(--foreground); font-family: 'Onest', sans-serif; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    ul { list-style: none; }
+    img { display: block; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+    @media (max-width: 1920px) { html { font-size: 0.833333vw; } }
+    @media (max-width: 1440px) { html { font-size: 1.111111vw; } }
+    @media (max-width: 1024px) { html { font-size: 1.5625vw; } }
+    @media (max-width: 640px) { html { font-size: 4.444444vw; } }
+
+    .shell { max-width: var(--container-shell); margin-inline: auto; padding-inline: 1.25rem; }
+    @media (min-width: 640px) { .shell { padding-inline: 2rem; } }
+
+    .skip-link { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link:focus { position: fixed; left: 1rem; top: 1rem; z-index: 60; border-radius: 0.875rem; background: var(--ink); padding: 0.5rem 1rem; font-size: 0.875rem; color: #fff; width: auto; height: auto; clip: auto; margin: 0; overflow: visible; white-space: normal; }
+
+    svg { fill: currentColor; }
+    .stroke-icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .hidden-sm-down { display: none; }
+    @media (min-width: 640px) { .hidden-sm-down { display: inline-flex; } }
+    .hidden-md-down { display: none; }
+    @media (min-width: 768px) { .hidden-md-down { display: flex; } }
+    .hidden-lg-down { display: none; }
+    @media (min-width: 1024px) { .hidden-lg-down { display: flex; } }
+
+    /* Hero */
+    @media (min-width: 640px) { .hero-h1 { font-size: 3rem !important; } }
+    @media (min-width: 768px) { .hero-h1 { font-size: 3.75rem !important; } }
+    @media (min-width: 1024px) {
+      .hero-grid { display: grid !important; min-height: 100lvh; grid-template-columns: repeat(12, 1fr); gap: 2.5rem; padding-top: 9rem !important; padding-bottom: 7rem !important; }
+      .hero-left { grid-column: span 7; }
+      .hero-right { grid-column: span 5; align-items: flex-end !important; }
+      #hero-card { max-width: 19rem !important; }
+      #hero-partners { max-width: 19rem !important; }
+      .partners-label { text-align: right !important; }
+    }
+    .hero-h1 { font-size: 2.25rem; }
+
+    .partner-item { display: flex; align-items: center; gap: .375rem; font-size: .75rem; color: rgba(17,17,17,.7); }
+    .partner-item svg { width: .875rem; height: .875rem; color: rgba(17,17,17,.4); }
+
+    /* Pill Buttons */
+    .pill-btn { display: inline-block; }
+    .pill-inner { display: inline-flex; align-items: center; gap: .75rem; border-radius: 9999px; font-size: .875rem; font-weight: 500; padding: .875rem 1.75rem; }
+    .pill-inner.has-arrow { padding: .375rem .375rem .375rem 1.5rem; }
+    .pill-badge { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 9999px; font-size: 1rem; }
+    .pill-btn.variant-dark .pill-inner { background: #0a0a0a; color: #fff; }
+    .pill-btn.variant-dark .pill-badge { background: #fff; color: #0a0a0a; }
+    .pill-btn.variant-light .pill-inner { background: #f1f0ee; color: #111; }
+    .pill-btn.variant-light .pill-badge { background: #0a0a0a; color: #fff; }
+    .pill-btn.variant-outline .pill-inner { border: 1px solid #e6e5e2; background: transparent; color: #111; }
+    .pill-btn.variant-outline .pill-badge { background: #0a0a0a; color: #fff; }
+
+    /* About */
+    @media (min-width: 640px) {
+      .about-globe-bg { font-size: 16rem !important; }
+      #about-statement { font-size: 1.875rem !important; }
+    }
+    @media (min-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr 1fr !important; padding-block: 7rem !important; }
+      .about-left-col { min-height: 20rem !important; }
+      .about-globe-bg { left: -1.5rem !important; font-size: 20rem !important; }
+    }
+
+    /* Create Band */
+    .create-tile { display: grid; place-items: center; height: 6rem; border-radius: 9999px; font-size: 1.875rem; font-weight: 500; }
+    @media (min-width: 640px) {
+      .create-band-list { flex-direction: row !important; gap: 1rem !important; }
+      .create-tile { height: 10rem !important; font-size: 2.25rem !important; }
+      .create-band-list li:nth-child(3) .create-tile { font-size: 3rem !important; }
+    }
+
+    /* Portfolio */
+    .portfolio-card { position: relative; min-height: 22rem; overflow: hidden; border-radius: 2rem; background: #0a0a0a; padding: 1.5rem; color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.05); }
+    .portfolio-badge { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 9999px; background: rgba(255,255,255,.1); color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
+    .tag-chip { display: inline-flex; border: 1px solid rgba(255,255,255,.25); color: #fff; border-radius: 9999px; padding: .5rem 1rem; font-size: .875rem; }
+    @media (min-width: 640px) {
+      .portfolio-card { min-height: 26rem; padding: 2rem; }
+      .portfolio-bottom { inset-inline: 2rem !important; bottom: 2rem !important; }
+    }
+    @media (min-width: 768px) {
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      .portfolio-h2 { font-size: 3rem !important; }
+    }
+    @media (min-width: 1024px) {
+      .portfolio-wrapper { padding-bottom: 7rem !important; }
+    }
+
+    /* Services */
+    .service-row { display: flex; align-items: center; gap: 1rem; border-radius: 1.25rem; padding-block: 1.5rem; background: rgba(241,240,238,0); padding-left: 1.5rem; padding-right: 1.5rem; }
+    .service-index { width: 1.75rem; font-size: .875rem; font-weight: 500; color: rgba(17,17,17,.4); }
+    .service-title { flex: 1; font-size: 1.5rem; font-weight: 500; letter-spacing: -.01em; }
+    .service-desc { max-width: 20rem; font-size: .875rem; color: rgba(17,17,17,.55); }
+    .service-badge { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 9999px; background: #0a0a0a; color: #fff; }
+    @media (min-width: 640px) {
+      .services-h2 { font-size: 3rem !important; margin-bottom: 3.5rem !important; }
+      .service-row { gap: 1.5rem !important; padding-block: 2rem !important; }
+      .service-index { width: 2.5rem !important; }
+      .service-title { font-size: 1.875rem !important; }
+      .service-badge { width: 3rem !important; height: 3rem !important; }
+    }
+    @media (min-width: 768px) {
+      .service-title { font-size: 2.25rem !important; }
+    }
+    @media (min-width: 1024px) {
+      #services .shell { padding-block: 7rem !important; }
+    }
+
+    /* Stats */
+    @media (min-width: 640px) {
+      .stats-panel { padding: 4rem 2rem !important; }
+      .stat-number-wrapper { font-size: 3.75rem !important; }
+    }
+    @media (min-width: 768px) {
+      .stats-panel { padding-inline: 4rem !important; }
+      .stats-h2 { font-size: 2.25rem !important; }
+      .stat-number-wrapper { font-size: 4.5rem !important; }
+    }
+    @media (min-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr) !important; }
+      .stats-wrapper { padding-bottom: 7rem !important; }
+    }
+
+    /* Footer */
+    @media (min-width: 640px) {
+      .footer-inner { padding-inline: 2rem !important; }
+      .reveal-lines-footer { font-size: 3rem !important; }
+      .footer-legal { flex-direction: row !important; }
+    }
+    @media (min-width: 768px) {
+      .reveal-lines-footer { font-size: 3.75rem !important; }
+      .footer-cols { grid-template-columns: repeat(2, 1fr) !important; }
+    }
+    @media (min-width: 1024px) {
+      .footer-inner { padding-top: 6rem !important; }
+      .footer-cta-row { flex-direction: row !important; align-items: flex-end !important; justify-content: space-between !important; }
+      .footer-cols { grid-template-columns: repeat(4, 1fr) !important; }
+    }
+
+    /* Nav overlay */
+    .close-menu-btn:hover { border-color: rgba(255,255,255,.4); color: #fff; }
+    .nav-overlay-item { width: 100%; display: flex; gap: 1rem; padding-block: .5rem; text-align: left; font-size: 2.25rem; font-weight: 600; letter-spacing: -.02em; transform: translateY(1rem); opacity: 0; transition: all .5s ease-out; }
+    .nav-overlay-item.is-visible { transform: translateY(0); opacity: 1; }
+    .nav-idx { font-size: 1rem; font-weight: 400; color: rgba(255,255,255,.3); transition: color 0.3s; }
+    .nav-label { color: rgba(255,255,255,.7); transition: color 0.3s; }
+    .nav-overlay-item:hover .nav-idx { color: #cf8047; }
+    .nav-overlay-item:hover .nav-label { color: #fff; }
+    .nav-start-btn:hover { color: #fff; text-decoration: underline; }
+    @media (min-width: 640px) {
+      .nav-overlay-item { font-size: 3.75rem !important; }
+      .nav-bottom-bar { flex-direction: row !important; justify-content: space-between !important; }
+    }
+
+    /* Modal */
+    .modal-input { width: 100%; border: 1px solid #e6e5e2; background: rgba(241,240,238,.5); border-radius: .875rem; padding: .75rem 1rem; font-size: .875rem; outline: none; transition: all 0.2s; font-family: inherit; }
+    .modal-input:focus { border-color: rgba(17,17,17,.3); background: #fff; }
+    @media (min-width: 640px) {
+      #request-modal-backdrop { align-items: center !important; }
+      #request-modal-panel { padding: 2rem !important; }
+      .modal-h2 { font-size: 1.875rem !important; }
+    }
+
+    /* Hovers */
+    @media (hover: hover) and (pointer: fine) {
+      .hover-spring-scale { transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+      .hover-spring-scale:hover { transform: scale(1.04); }
+      
+      .create-tile { transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+      .create-tile:hover { transform: scale(1.03); }
+
+      .nav-link { transition: all 0.35s cubic-bezier(.2,.8,.2,1); opacity: 0.8; }
+      .nav-link:hover { transform: translateY(-2px); opacity: 1; }
+
+      .partner-item { transition: all 0.35s cubic-bezier(.2,.8,.2,1); opacity: 0.7; }
+      .partner-item:hover { transform: translateY(-2px); opacity: 1; }
+
+      .social-chip { transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+      .social-chip:hover { transform: scale(1.18); }
+
+      .portfolio-card { transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+      .portfolio-card-link:hover .portfolio-card { transform: translateY(-8px) scale(1.012); }
+      .portfolio-badge { transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+      .portfolio-card-link:hover .portfolio-badge { transform: rotate(45deg) scale(1.08); }
+
+      .service-row { transition: all 0.35s cubic-bezier(.2,.8,.2,1); }
+      .service-row:hover { background: rgba(241,240,238,1); padding-left: 2rem; padding-right: 1.25rem; }
+      .service-badge { transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+      .service-row:hover .service-badge { transform: translateX(5px); }
+
+      .pill-badge .arrow-right { transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+      .pill-btn:hover .pill-badge .arrow-right { transform: translateX(3px); }
+      .pill-badge .arrow-up-right { transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
+      .pill-btn:hover .pill-badge .arrow-up-right { transform: translate(2px, -2px); }
+
+      .anim-link { transition: all 0.35s cubic-bezier(.2,.8,.2,1); opacity: 0.65; display: inline-block; }
+      .anim-link:hover { transform: translateX(4px); opacity: 1; }
+      .anim-link-legal { transition: all 0.35s cubic-bezier(.2,.8,.2,1); opacity: 0.7; display: inline-block; }
+      .anim-link-legal:hover { transform: translateX(3px); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div id="page-loader" style="position:fixed; inset:0; z-index:120; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2rem; background:#0a0a0a; color:#fff; border-radius:0 0 2rem 2rem;">
+    <div id="loader-content" style="display:flex; flex-direction:column; align-items:center; gap:1.25rem; text-align:center;">
+      <div style="font-weight:600; font-size:1.5rem; display:flex; align-items:center; gap:0.5rem;">
+        <svg viewBox="0 0 48 48" style="width:1.875rem; height:1.875rem; color:#cf8047;"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+        TERREYA
+      </div>
+      <p style="max-width:24ch; font-size:0.875rem; color:rgba(255,255,255,.55);">Премиальный веб-дизайн, который продает.</p>
+    </div>
+    <div style="width:min(22rem,72vw); display:flex; flex-direction:column; gap:0.75rem;">
+      <div style="height:1px; background:rgba(255,255,255,.15); width:100%;">
+        <div id="loader-progress" style="height:100%; background:#cf8047; width:0%; transition:width .1s ease-out;"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:500; text-transform:uppercase; letter-spacing:.05em; color:rgba(255,255,255,.45);">
+        <span>Loading</span>
+        <span id="loader-count" style="font-variant-numeric:tabular-nums; color:rgba(255,255,255,.8);">000</span>
+      </div>
+    </div>
+  </div>
+
+  <header id="header" style="position:absolute; inset-inline:0; top:0; z-index:50; opacity:0; transform:translateY(-14px);">
+    <div class="shell" style="display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding-block:1.25rem;">
+      <button onclick="scrollToId('home')" class="hover-spring-scale" style="display:flex; align-items:center; gap:.5rem; font-size:1.125rem; font-weight:600; letter-spacing:-.01em;">
+        <svg viewBox="0 0 48 48" style="width:1.25rem; height:1.25rem; color:#b15f2c;"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+        TERREYA
+      </button>
+      <nav class="hidden-lg-down">
+        <ul style="display:flex; gap:2rem; font-size:.875rem; font-weight:500;">
+          <li><button onclick="scrollToId('home')" aria-current="page" class="nav-link">Главная</button></li>
+          <li><button onclick="scrollToId('works')" class="nav-link">Кейсы</button></li>
+          <li><button onclick="scrollToId('services')" class="nav-link" style="display:flex;align-items:center;gap:0.25rem;">Зачем сайт <span style="font-size:.75rem; opacity:.6;">▾</span></button></li>
+          <li><button onclick="openModal()" class="nav-link">Заказать проект</button></li>
+        </ul>
+      </nav>
+      <div style="display:flex; align-items:center; gap:0.5rem;">
+        <div class="hidden-md-down clock-chip" style="border:1px solid rgba(230,229,226,.8); background:rgba(255,255,255,.4); backdrop-filter:blur(4px); border-radius:.875rem; padding:.5rem .75rem; display:flex; gap:.75rem; font-size:.75rem; color:rgba(17,17,17,.7);">
+          <span style="color:rgba(17,17,17,.45);">Мое время</span>
+          <span id="live-time" style="min-width:3.5rem; font-variant-numeric:tabular-nums; font-weight:500; color:#111;">9:41am</span>
+          <span style="color:rgba(17,17,17,.3);">•</span>
+          <span id="live-date" style="font-weight:500;">12 March, 2025</span>
+        </div>
+        <button onclick="openMenu()" style="border:1px solid rgba(230,229,226,.8); background:rgba(255,255,255,.4); backdrop-filter:blur(4px); border-radius:.875rem; transition:background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,.7)'" onmouseout="this.style.background='rgba(255,255,255,.4)'">
+          <div class="hover-spring-scale" style="padding:.5rem 1rem; font-size:.75rem; font-weight:500; text-transform:uppercase; letter-spacing:.05em; display:flex; align-items:center; gap:0.5rem;">
+            <svg viewBox="0 0 24 24" class="stroke-icon" style="width:.875rem;height:.875rem;"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span class="hidden-sm-down">Меню</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" style="position:relative; isolation:isolate; overflow:hidden; border-radius:0 0 2rem 2rem; background:#c9c9c9;">
+      <div id="hero-liquid" style="position:absolute; inset:0; z-index:0;">
+        <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/after.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" alt="Hero base image" />
+        <canvas id="hero-canvas" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;"></canvas>
+      </div>
+      <div style="position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(to bottom, rgba(255,255,255,.35), transparent, rgba(255,255,255,.35));"></div>
+      <div id="hero-watermark" style="pointer-events:none; position:absolute; inset-inline:0; bottom:7rem; z-index:1; text-align:center; user-select:none; font-weight:700; line-height:1; font-size:13rem; color:rgba(255,255,255,.4); opacity:0; transform:translateY(20px);">FRONTEND</div>
+      
+      <div class="shell hero-grid" style="position:relative; z-index:20; display:flex; flex-direction:column; gap:2rem; padding-top:7rem; padding-bottom:5rem;">
+        <div class="hero-left" style="display:flex; flex-direction:column; gap:1.75rem;">
+          <div class="hero-eyebrow" style="opacity:0; transform:translateY(10px); font-size:.875rem; font-weight:500; color:rgba(17,17,17,.7); display:inline-flex; align-items:center; gap:.5rem;">
+            <span style="width:0.375rem; height:0.375rem; background:rgba(17,17,17,.5); border-radius:9999px;"></span>
+            Фронтенд-разработчик & Дизайнер
+          </div>
+          <h1 class="hero-h1" style="max-width:18ch; font-weight:600; line-height:.98; letter-spacing:-.02em;">Сайт - это не код, это инструмент, который продает</h1>
+          <div class="hero-rating" style="opacity:0; display:flex; align-items:center; gap:.75rem;">
+            <span style="color:#b15f2c; display:flex; gap:0.125rem;">
+              <svg viewBox="0 0 24 24" style="width:1rem;height:1rem;"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></svg>
+              <svg viewBox="0 0 24 24" style="width:1rem;height:1rem;"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></svg>
+              <svg viewBox="0 0 24 24" style="width:1rem;height:1rem;"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></svg>
+              <svg viewBox="0 0 24 24" style="width:1rem;height:1rem;"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></svg>
+              <svg viewBox="0 0 24 24" style="width:1rem;height:1rem;"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></svg>
+            </span>
+            <span style="font-size:.875rem; font-weight:500; color:rgba(17,17,17,.7);">Создаю премиальные веб-решения</span>
+          </div>
+          <div class="hero-cta" style="opacity:0; display:flex; flex-wrap:wrap; gap:.75rem;">
+            <button onclick="openModal()" class="pill-btn variant-dark">
+              <div class="pill-inner has-arrow">
+                Обсудить проект
+                <div class="pill-badge"><svg class="stroke-icon arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+              </div>
+            </button>
+            <button onclick="scrollToId('works')" class="pill-btn variant-outline">
+              <div class="pill-inner">Смотреть работы</div>
+            </button>
+          </div>
+        </div>
+        
+        <div class="hero-right" style="display:flex; flex-direction:column; align-items:flex-start; gap:2rem;">
+          <div id="hero-card" style="opacity:0; transform:translateY(16px) scale(.96); width:100%; max-width:24rem; border-radius:1.25rem; background:rgba(255,255,255,.7); padding:.5rem; box-shadow:0 1px 2px 0 rgba(0,0,0,0.05); box-shadow:0 0 0 1px rgba(230,229,226,.7); backdrop-filter:blur(12px);">
+            <div onclick="nextHeroCard()" style="display:flex; gap:.5rem; cursor:pointer; border-radius:.875rem;">
+              <div style="aspect-ratio:1; width:6rem; display:grid; place-items:center; border-radius:.875rem; background:#0a0a0a; font-size:1.875rem; color:#fff;">
+                <svg viewBox="0 0 48 48" style="width:1em; height:1em; color:#cf8047;"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+              </div>
+              <div style="flex:1; border-radius:.875rem; background:rgba(241,240,238,.7); padding:.75rem; display:flex; flex-direction:column; justify-content:space-between;">
+                <div style="position:relative; min-height:3.25rem; overflow:hidden;" id="hero-card-content"></div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div id="hero-card-dots" style="display:flex; gap:0.25rem; align-items:center;">
+                    <div class="card-dot active" style="height:.25rem; border-radius:9999px; width:1rem; background:rgba(17,17,17,.7); transition:all .3s;"></div>
+                    <div class="card-dot" style="height:.25rem; border-radius:9999px; width:.375rem; background:rgba(17,17,17,.2); transition:all .3s;"></div>
+                    <div class="card-dot" style="height:.25rem; border-radius:9999px; width:.375rem; background:rgba(17,17,17,.2); transition:all .3s;"></div>
+                  </div>
+                  <div style="display:flex; gap:0.25rem;">
+                    <button onclick="prevHeroCard(event)" style="width:1.75rem; height:1.75rem; display:grid; place-items:center; border-radius:9999px; background:#fff; color:rgba(17,17,17,.7); box-shadow:0 0 0 1px #e6e5e2; transition:color 0.2s;" onmouseover="this.style.color='#111'" onmouseout="this.style.color='rgba(17,17,17,.7)'">
+                      <svg class="stroke-icon" viewBox="0 0 24 24" style="width:1em; height:1em; transform:rotate(180deg);"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </button>
+                    <button onclick="nextHeroCard(event)" style="width:1.75rem; height:1.75rem; display:grid; place-items:center; border-radius:9999px; background:#fff; color:rgba(17,17,17,.7); box-shadow:0 0 0 1px #e6e5e2; transition:color 0.2s;" onmouseover="this.style.color='#111'" onmouseout="this.style.color='rgba(17,17,17,.7)'">
+                      <svg class="stroke-icon" viewBox="0 0 24 24" style="width:1em; height:1em;"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div id="hero-partners" style="opacity:0; transform:translateY(14px); width:100%; max-width:24rem;">
+            <div class="partners-label" style="margin-bottom:.75rem; font-size:.75rem; font-weight:500; color:rgba(17,17,17,.45); text-align:left;">Направления</div>
+            <ul style="display:grid; grid-template-columns:repeat(2,1fr); column-gap:1rem; row-gap:.75rem;">
+              <li><span class="partner-item"><svg viewBox="0 0 24 24" class="stroke-icon"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" style="fill:currentColor;stroke:none"/></svg> Frontend Dev</span></li>
+              <li><span class="partner-item"><svg viewBox="0 0 24 24" class="stroke-icon"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" style="fill:currentColor;stroke:none"/></svg> UX/UI Design</span></li>
+              <li><span class="partner-item"><svg viewBox="0 0 24 24" class="stroke-icon"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" style="fill:currentColor;stroke:none"/></svg> Web Animation</span></li>
+              <li><span class="partner-item"><svg viewBox="0 0 24 24" class="stroke-icon"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" style="fill:currentColor;stroke:none"/></svg> E-Commerce</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div id="hero-status" style="opacity:0;" class="shell">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:.75rem; border-top:1px solid rgba(17,17,17,.1); padding-block:1.25rem; font-size:.75rem; font-weight:500; text-transform:uppercase; letter-spacing:.025em; color:rgba(17,17,17,.6);">
+          <div>Работаю с 2020 года</div>
+          <div class="hidden-sm-down">Remote-first, по всему миру</div>
+          <div style="display:inline-flex; gap:.5rem;">Скролльте вниз <span>↓</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" style="background:#fff;">
+      <div class="shell about-grid" style="display:grid; grid-template-columns:1fr; align-items:center; gap:3rem; padding-block:5rem;">
+        <div style="position:relative; min-height:14rem;" class="about-left-col">
+          <svg viewBox="0 0 24 24" class="stroke-icon about-globe-bg" style="position:absolute; left:-1rem; top:50%; transform:translateY(-50%); font-size:12rem; color:rgba(17,17,17,.1); stroke-width:1.4;"><circle cx="12" cy="12" r="9.25"/><path d="M12 2.75c2.6 2.3 4 5.8 4 9.25s-1.4 6.95-4 9.25c-2.6-2.3-4-5.8-4-9.25s1.4-6.95 4-9.25zM2.75 12h18.5"/></svg>
+          <div class="eyebrow" style="position:relative; display:inline-flex; align-items:center; gap:.5rem; font-size:.875rem; font-weight:500; color:rgba(17,17,17,.7);">
+            <span style="width:0.375rem; height:0.375rem; background:rgba(17,17,17,.5); border-radius:9999px;"></span>
+            Ваш бизнес онлайн
+          </div>
+          <div class="reveal-el" data-reveal="translateY 12px" style="position:absolute; bottom:0; left:0; display:flex; align-items:center; gap:.75rem; font-size:.875rem; color:rgba(17,17,17,.7);">
+            <svg viewBox="0 0 24 24" class="stroke-icon" style="width:1.5rem; height:1.5rem; color:#111; stroke-width:1.4;"><circle cx="12" cy="12" r="9.25"/><path d="M12 2.75c2.6 2.3 4 5.8 4 9.25s-1.4 6.95-4 9.25c-2.6-2.3-4-5.8-4-9.25s1.4-6.95 4-9.25zM2.75 12h18.5"/></svg>
+            <span style="max-width:14rem;">Современные технологии для амбициозных компаний.</span>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:2.5rem;">
+          <h2 id="about-statement" style="font-size:1.5rem; font-weight:500; line-height:1.35; letter-spacing:-.01em;">Качественный дизайн и безупречный фронтенд формируют доверие, выделяют вас среди конкурентов и напрямую влияют на продажи.</h2>
+          <div class="reveal-el" data-reveal="translateY 12px" data-delay="200" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.5rem; border-top:1px solid #e6e5e2; padding-top:1.5rem;">
+            <div>
+              <div style="font-size:.875rem; color:rgba(17,17,17,.45); margin-bottom:.5rem;">Связаться со мной</div>
+              <div style="display:flex; gap:.5rem;">
+                <a href="#" class="social-chip" style="width:2.25rem; height:2.25rem; display:grid; place-items:center; border-radius:9999px; font-size:.875rem; background:#b15f2c; color:#fff;">
+                  <svg viewBox="0 0 24 24" class="stroke-icon" style="width:1em;height:1em;"><path d="M4 4l16 16M20 4 4 20"/></svg>
+                </a>
+                <a href="#" class="social-chip" style="width:2.25rem; height:2.25rem; display:grid; place-items:center; border-radius:9999px; font-size:.875rem; background:#f1f0ee; color:rgba(17,17,17,.7);">
+                  <svg viewBox="0 0 24 24" class="stroke-icon" style="width:1em;height:1em;"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" style="fill:currentColor;stroke:none"/></svg>
+                </a>
+              </div>
+            </div>
+            <button onclick="scrollToId('about')" class="pill-btn variant-outline">
+              <div class="pill-inner has-arrow">
+                Подробнее
+                <div class="pill-badge"><svg class="stroke-icon arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:#fff;">
+      <ul class="shell create-band-list" style="display:flex; flex-direction:column; gap:.75rem; padding-block:2.5rem;">
+        <li class="reveal-el" data-reveal="translateY 28px" data-delay="0" style="flex:1;">
+          <div class="create-tile" style="background:#f1f0ee; color:#111;">Визуал</div>
+        </li>
+        <li class="reveal-el" data-reveal="translateY 28px" data-delay="120" style="flex:1;">
+          <div class="create-tile" style="background:linear-gradient(to bottom right,#cf8047,#97501f); color:#fff;">Влияет</div>
+        </li>
+        <li class="reveal-el" data-reveal="translateY 28px" data-delay="240" style="flex:1;">
+          <div class="create-tile" style="background:#0a0a0a; color:#fff;">
+            <svg class="stroke-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+        </li>
+        <li class="reveal-el" data-reveal="translateY 28px" data-delay="360" style="flex:1;">
+          <div class="create-tile" style="background:rgba(241,240,238,.6); color:rgba(17,17,17,.35);">На продажи</div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="works" style="background:#fff;">
+      <div class="shell portfolio-wrapper" style="padding-bottom:5rem;">
+        <div style="text-align:center;">
+          <div class="eyebrow reveal-el" data-reveal="opacity" style="display:inline-flex; align-items:center; gap:.5rem; font-size:.875rem; font-weight:500; border:1px solid #e6e5e2; border-radius:9999px; padding:.375rem 1rem; color:rgba(17,17,17,.7);">
+            <span style="width:0.375rem; height:0.375rem; background:rgba(17,17,17,.5); border-radius:9999px;"></span>
+            Портфолио
+          </div>
+        </div>
+        <h2 class="reveal-lines portfolio-h2" data-delay="120" style="margin:1.25rem auto 3rem; width:fit-content; font-size:2.25rem; font-weight:600; letter-spacing:-.02em; text-align:center;">Избранные проекты</h2>
+        
+        <ul class="portfolio-grid" style="display:grid; grid-template-columns:1fr; gap:1.5rem;">
+          <li class="reveal-el" data-reveal="translateY 48px" data-delay="0">
+            <a href="#" class="portfolio-card-link">
+              <article class="portfolio-card">
+                <div style="display:flex; justify-content:space-between; font-size:.75rem; text-transform:uppercase; letter-spacing:.025em; color:rgba(255,255,255,.45); position:relative; z-index:2;">
+                  <span>Веб-приложение - 2024</span>
+                  <div class="portfolio-badge">
+                    <svg viewBox="0 0 24 24" class="stroke-icon"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                  </div>
+                </div>
+                <div style="position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; z-index:1;">
+                  <div style="display:flex; align-items:flex-start;">
+                    <svg viewBox="0 0 48 48" style="width:4.5rem; height:4.5rem; color:rgba(255,255,255,.9);"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+                    <span style="font-size:.75rem; color:rgba(255,255,255,.6); margin-top:1rem;">®</span>
+                  </div>
+                </div>
+                <div class="portfolio-bottom" style="position:absolute; inset-inline:1.5rem; bottom:1.5rem; z-index:2;">
+                  <h3 style="font-size:1.5rem; font-weight:500; letter-spacing:-.01em;">Fintech Dashboard</h3>
+                  <p style="margin-top:.5rem; max-width:28rem; font-size:.875rem; color:rgba(255,255,255,.55);">Фронтенд и дизайн для финансового приложения. Чистый интерфейс, который удерживает пользователей.</p>
+                  <div style="margin-top:1.25rem; display:flex; flex-wrap:wrap; gap:.5rem;">
+                    <span class="tag-chip">React</span><span class="tag-chip">UX/UI</span><span class="tag-chip">Dashboard</span>
+                  </div>
+                </div>
+              </article>
+            </a>
+          </li>
+          <li class="reveal-el" data-reveal="translateY 48px" data-delay="90">
+            <a href="#" class="portfolio-card-link">
+              <article class="portfolio-card">
+                <div style="display:flex; justify-content:space-between; font-size:.75rem; text-transform:uppercase; letter-spacing:.025em; color:rgba(255,255,255,.45); position:relative; z-index:2;">
+                  <span>Интернет-магазин - 2024</span>
+                  <div class="portfolio-badge"><svg viewBox="0 0 24 24" class="stroke-icon"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+                </div>
+                <div style="position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; z-index:1;">
+                  <div style="display:flex; align-items:flex-start;">
+                    <svg viewBox="0 0 48 48" style="width:4.5rem; height:4.5rem; color:rgba(255,255,255,.9);"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+                    <span style="font-size:.75rem; color:rgba(255,255,255,.6); margin-top:1rem;">®</span>
+                  </div>
+                </div>
+                <div class="portfolio-bottom" style="position:absolute; inset-inline:1.5rem; bottom:1.5rem; z-index:2;">
+                  <h3 style="font-size:1.5rem; font-weight:500; letter-spacing:-.01em;">E-commerce Premium</h3>
+                  <p style="margin-top:.5rem; max-width:28rem; font-size:.875rem; color:rgba(255,255,255,.55);">Интернет-магазин премиум-класса. Увеличение конверсии за счет продуманного UX и скорости загрузки.</p>
+                  <div style="margin-top:1.25rem; display:flex; flex-wrap:wrap; gap:.5rem;">
+                    <span class="tag-chip">Next.js</span><span class="tag-chip">E-commerce</span><span class="tag-chip">Анимации</span>
+                  </div>
+                </div>
+              </article>
+            </a>
+          </li>
+          <li class="reveal-el" data-reveal="translateY 48px" data-delay="180">
+            <a href="#" class="portfolio-card-link">
+              <article class="portfolio-card">
+                <div style="display:flex; justify-content:space-between; font-size:.75rem; text-transform:uppercase; letter-spacing:.025em; color:rgba(255,255,255,.45); position:relative; z-index:2;">
+                  <span>B2B Продукт - 2023</span>
+                  <div class="portfolio-badge"><svg viewBox="0 0 24 24" class="stroke-icon"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+                </div>
+                <div style="position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; z-index:1;">
+                  <div style="display:flex; align-items:flex-start;">
+                    <svg viewBox="0 0 48 48" style="width:4.5rem; height:4.5rem; color:rgba(255,255,255,.9);"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+                    <span style="font-size:.75rem; color:rgba(255,255,255,.6); margin-top:1rem;">®</span>
+                  </div>
+                </div>
+                <div class="portfolio-bottom" style="position:absolute; inset-inline:1.5rem; bottom:1.5rem; z-index:2;">
+                  <h3 style="font-size:1.5rem; font-weight:500; letter-spacing:-.01em;">SaaS Platform</h3>
+                  <p style="margin-top:.5rem; max-width:28rem; font-size:.875rem; color:rgba(255,255,255,.55);">Разработка интерфейса для корпоративной платформы. Ускорили работу пользователей на 40%.</p>
+                  <div style="margin-top:1.25rem; display:flex; flex-wrap:wrap; gap:.5rem;">
+                    <span class="tag-chip">SaaS</span><span class="tag-chip">Design System</span>
+                  </div>
+                </div>
+              </article>
+            </a>
+          </li>
+          <li class="reveal-el" data-reveal="translateY 48px" data-delay="270">
+            <a href="#" class="portfolio-card-link">
+              <article class="portfolio-card">
+                <div style="display:flex; justify-content:space-between; font-size:.75rem; text-transform:uppercase; letter-spacing:.025em; color:rgba(255,255,255,.45); position:relative; z-index:2;">
+                  <span>Промо-сайт - 2023</span>
+                  <div class="portfolio-badge"><svg viewBox="0 0 24 24" class="stroke-icon"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+                </div>
+                <div style="position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; z-index:1;">
+                  <div style="display:flex; align-items:flex-start;">
+                    <svg viewBox="0 0 48 48" style="width:4.5rem; height:4.5rem; color:rgba(255,255,255,.9);"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+                    <span style="font-size:.75rem; color:rgba(255,255,255,.6); margin-top:1rem;">®</span>
+                  </div>
+                </div>
+                <div class="portfolio-bottom" style="position:absolute; inset-inline:1.5rem; bottom:1.5rem; z-index:2;">
+                  <h3 style="font-size:1.5rem; font-weight:500; letter-spacing:-.01em;">Promo Landing</h3>
+                  <p style="margin-top:.5rem; max-width:28rem; font-size:.875rem; color:rgba(255,255,255,.55);">Сайт с 3D-графикой и WOW-эффектом. Вызывает эмоции и делает бренд запоминающимся.</p>
+                  <div style="margin-top:1.25rem; display:flex; flex-wrap:wrap; gap:.5rem;">
+                    <span class="tag-chip">Landing</span><span class="tag-chip">WebGL</span><span class="tag-chip">3D</span>
+                  </div>
+                </div>
+              </article>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services" style="background:#fff;">
+      <div class="shell" style="padding-block:5rem;">
+        <div class="eyebrow reveal-el" data-reveal="opacity" style="display:inline-flex; align-items:center; gap:.5rem; font-size:.875rem; font-weight:500; color:rgba(17,17,17,.7);">
+          <span style="width:0.375rem; height:0.375rem; background:rgba(17,17,17,.5); border-radius:9999px;"></span>
+          Ваши преимущества
+        </div>
+        <h2 class="reveal-lines services-h2" data-delay="120" style="margin:1.25rem 0 3rem; max-width:16ch; font-size:2.25rem; font-weight:600; letter-spacing:-.02em;">Зачем вам нужен сайт?</h2>
+        
+        <ul>
+          <li class="reveal-el" data-reveal="translateY 24px" data-delay="0">
+            <a href="#" class="service-row">
+              <div class="service-index">01</div>
+              <h3 class="service-title">Визуальное влияние</h3>
+              <p class="service-desc hidden-lg-down">Первое впечатление за 3 секунды. Делаю его безупречным для вашего имиджа.</p>
+              <div class="service-badge"><svg viewBox="0 0 24 24" class="stroke-icon"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            </a>
+          </li>
+          <li class="reveal-el" data-reveal="translateY 24px" data-delay="80" style="border-top:1px solid #e6e5e2;">
+            <a href="#" class="service-row">
+              <div class="service-index">02</div>
+              <h3 class="service-title">Высокая конверсия</h3>
+              <p class="service-desc hidden-lg-down">Продуманный дизайн направляет клиента прямо к покупке или заявке.</p>
+              <div class="service-badge"><svg viewBox="0 0 24 24" class="stroke-icon"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            </a>
+          </li>
+          <li class="reveal-el" data-reveal="translateY 24px" data-delay="160" style="border-top:1px solid #e6e5e2;">
+            <a href="#" class="service-row">
+              <div class="service-index">03</div>
+              <h3 class="service-title">Современный Фронтенд</h3>
+              <p class="service-desc hidden-lg-down">Быстрая загрузка и идеальная работа на смартфонах и ПК.</p>
+              <div class="service-badge"><svg viewBox="0 0 24 24" class="stroke-icon"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            </a>
+          </li>
+          <li class="reveal-el" data-reveal="translateY 24px" data-delay="240" style="border-top:1px solid #e6e5e2;">
+            <a href="#" class="service-row">
+              <div class="service-index">04</div>
+              <h3 class="service-title">Сайты Под ключ</h3>
+              <p class="service-desc hidden-lg-down">Весь цикл: от прототипа и дизайна до запуска готового кода на сервере.</p>
+              <div class="service-badge"><svg viewBox="0 0 24 24" class="stroke-icon"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section style="background:#fff;">
+      <div class="shell stats-wrapper" style="padding-bottom:5rem;">
+        <div class="reveal-el stats-panel" data-reveal="translateY 40px scale 0.99" style="border-radius:2rem; background:#0a0a0a; padding:3rem 1.5rem; color:#fff;">
+          <div class="eyebrow" style="display:inline-flex; align-items:center; gap:.5rem; font-size:.875rem; font-weight:500; color:rgba(255,255,255,.7);">
+            <span style="width:0.375rem; height:0.375rem; background:rgba(255,255,255,.6); border-radius:9999px;"></span>
+            Доказательства в цифрах
+          </div>
+          <h2 class="reveal-lines stats-h2" data-delay="120" style="margin-top:1rem; max-width:20ch; font-size:1.875rem; font-weight:500; letter-spacing:-.01em;">Факты вместо долгих слов.</h2>
+          
+          <ul class="stats-grid" style="margin-top:3.5rem; display:grid; grid-template-columns:repeat(2,1fr); column-gap:2rem; row-gap:3rem;">
+            <li class="reveal-el" data-reveal="translateY 20px" data-delay="0">
+              <div style="font-size:3rem; font-weight:600; letter-spacing:-.02em;" class="stat-number-wrapper"><span class="stat-count" data-target="3">0</span>+</div>
+              <div style="margin-top:.75rem; font-size:.875rem; color:rgba(255,255,255,.55);">Года опыта в разработке</div>
+            </li>
+            <li class="reveal-el" data-reveal="translateY 20px" data-delay="90">
+              <div style="font-size:3rem; font-weight:600; letter-spacing:-.02em;" class="stat-number-wrapper"><span class="stat-count" data-target="50">0</span>+</div>
+              <div style="margin-top:.75rem; font-size:.875rem; color:rgba(255,255,255,.55);">Успешных проектов</div>
+            </li>
+            <li class="reveal-el" data-reveal="translateY 20px" data-delay="180">
+              <div style="font-size:3rem; font-weight:600; letter-spacing:-.02em;" class="stat-number-wrapper"><span class="stat-count" data-target="99">0</span>%</div>
+              <div style="margin-top:.75rem; font-size:.875rem; color:rgba(255,255,255,.55);">Довольных клиентов</div>
+            </li>
+            <li class="reveal-el" data-reveal="translateY 20px" data-delay="270">
+              <div style="font-size:3rem; font-weight:600; letter-spacing:-.02em;" class="stat-number-wrapper"><span class="stat-count" data-target="100">0</span>%</div>
+              <div style="margin-top:.75rem; font-size:.875rem; color:rgba(255,255,255,.55);">Отдача в сроки</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="position:relative; overflow:hidden; border-radius:2rem 2rem 0 0; background:#0a0a0a; color:#fff;">
+    <div class="shell footer-inner" style="position:relative; z-index:10; padding-top:5rem; padding-bottom:2.5rem;">
+      <div class="footer-cta-row" style="display:flex; flex-direction:column; gap:2rem; border-bottom:1px solid rgba(255,255,255,.1); padding-bottom:4rem;">
+        <h2 class="reveal-lines-footer" style="max-width:16ch; font-size:2.25rem; font-weight:600; letter-spacing:-.02em;">Готовы обсудить проект? Давайте начнем.</h2>
+        <button onclick="openModal()" class="pill-btn variant-light">
+          <div class="pill-inner has-arrow">
+            Начать проект
+            <div class="pill-badge"><svg class="stroke-icon arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+          </div>
+        </button>
+      </div>
+      
+      <div class="footer-cols" style="display:grid; grid-template-columns:1fr; gap:3rem; padding-block:4rem;">
+        <div>
+          <div style="font-size:1.125rem; font-weight:600; display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+            <svg viewBox="0 0 48 48" style="width:1.25rem; height:1.25rem; color:#fff;"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+            TERREYA
+          </div>
+          <p style="max-width:20rem; font-size:.875rem; color:rgba(255,255,255,.55);">Ваш сайт - это инвестиция в продажи. Делаю премиальный дизайн и фронтенд, который выделяет ваш бизнес.</p>
+        </div>
+        <div>
+          <h4 style="font-size:.75rem; text-transform:uppercase; letter-spacing:.025em; color:rgba(255,255,255,.4); margin-bottom:1.5rem;">Навигация</h4>
+          <ul style="display:flex; flex-direction:column; gap:1rem;">
+            <li><a href="#about" class="anim-link"><span class="anim-target">Обо мне</span></a></li>
+            <li><a href="#works" class="anim-link"><span class="anim-target">Кейсы</span></a></li>
+            <li><a href="#services" class="anim-link"><span class="anim-target">Услуги</span></a></li>
+            <li><button onclick="openModal()" class="anim-link"><span class="anim-target">Контакты</span></button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size:.75rem; text-transform:uppercase; letter-spacing:.025em; color:rgba(255,255,255,.4); margin-bottom:1.5rem;">Мои Услуги</h4>
+          <ul style="display:flex; flex-direction:column; gap:1rem;">
+            <li><a href="#development" class="anim-link"><span class="anim-target">Frontend разработка</span></a></li>
+            <li><a href="#design" class="anim-link"><span class="anim-target">UX/UI Дизайн</span></a></li>
+            <li><a href="#qa" class="anim-link"><span class="anim-target">Web Анимации</span></a></li>
+            <li><a href="#consulting" class="anim-link"><span class="anim-target">Сайты под ключ</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size:.75rem; text-transform:uppercase; letter-spacing:.025em; color:rgba(255,255,255,.4); margin-bottom:1.5rem;">Соцсети</h4>
+          <ul style="display:flex; flex-direction:column; gap:1rem;">
+            <li><a href="#" class="anim-link"><span class="anim-target">Telegram</span></a></li>
+            <li><a href="#" class="anim-link"><span class="anim-target">Behance</span></a></li>
+            <li><a href="#" class="anim-link"><span class="anim-target">GitHub</span></a></li>
+            <li><a href="#" class="anim-link"><span class="anim-target">LinkedIn</span></a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-legal" style="display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:1rem; border-top:1px solid rgba(255,255,255,.1); padding-top:2rem; font-size:.75rem; color:rgba(255,255,255,.45);">
+        <div>© 2026 TERREYA. Все права защищены.</div>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#privacy" class="anim-link-legal">Политика</a>
+          <a href="#terms" class="anim-link-legal">Условия</a>
+        </div>
+      </div>
+    </div>
+    
+    <div style="position:absolute; inset-inline:0; bottom:-1.5rem; z-index:0; text-align:center; pointer-events:none; user-select:none; font-weight:700; line-height:1; font-size:13rem; color:rgba(255,255,255,.05);">FRONTEND</div>
+  </footer>
+
+  <div id="nav-overlay" style="display:none; position:fixed; inset:0; z-index:115; flex-direction:column; background:#0a0a0a; color:#fff; opacity:0;">
+    <div class="shell" style="display:flex; align-items:center; justify-content:space-between; padding-block:1.25rem;">
+      <div style="display:flex; align-items:center; gap:0.5rem; font-size:1.125rem; font-weight:600;">
+        <svg viewBox="0 0 48 48" style="width:1.25rem; height:1.25rem; color:#cf8047;"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+        TERREYA
+      </div>
+      <button onclick="closeMenu()" class="close-menu-btn" style="display:inline-flex; align-items:center; gap:.5rem; border:1px solid rgba(255,255,255,.15); border-radius:.875rem; padding:.5rem 1rem; font-size:.75rem; font-weight:500; text-transform:uppercase; letter-spacing:.05em; color:rgba(255,255,255,.7); transition:all 0.2s;">
+        <svg class="stroke-icon" viewBox="0 0 24 24" style="width:.875rem; height:.875rem;"><path d="M4 4l16 16M20 4 4 20"/></svg>
+        Закрыть
+      </button>
+    </div>
+    <nav class="shell" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <ul style="display:flex; flex-direction:column; gap:.25rem;">
+        <li><button onclick="closeMenu(); scrollToId('home')" class="nav-overlay-item"><span class="nav-idx">01</span><span class="nav-label">Главная</span></button></li>
+        <li><button onclick="closeMenu(); scrollToId('works')" class="nav-overlay-item"><span class="nav-idx">02</span><span class="nav-label">Кейсы</span></button></li>
+        <li><button onclick="closeMenu(); scrollToId('services')" class="nav-overlay-item"><span class="nav-idx">03</span><span class="nav-label">Зачем сайт</span></button></li>
+        <li><button onclick="closeMenu(); scrollToId('about')" class="nav-overlay-item"><span class="nav-idx">04</span><span class="nav-label">Обо мне</span></button></li>
+        <li><button onclick="closeMenu(); openModal()" class="nav-overlay-item"><span class="nav-idx">05</span><span class="nav-label">Контакты</span></button></li>
+      </ul>
+    </nav>
+    <div class="shell nav-bottom-bar" style="display:flex; flex-direction:column; gap:.75rem; border-top:1px solid rgba(255,255,255,.1); padding-block:1.5rem; font-size:.75rem; text-transform:uppercase; letter-spacing:.025em; color:rgba(255,255,255,.45);">
+      <div>Локальное время - <span id="nav-live-time"></span></div>
+      <button onclick="closeMenu(); openModal()" class="nav-start-btn" style="text-align:left; color:rgba(255,255,255,.7); transition:all 0.2s;">Заказать проект &rarr;</button>
+    </div>
+  </div>
+
+  <div id="request-modal-backdrop" style="display:none; position:fixed; inset:0; z-index:110; align-items:flex-end; justify-content:center; padding:1rem; background:rgba(17,17,17,.3); backdrop-filter:blur(16px);" role="dialog" aria-modal="true" onclick="closeModal(event)">
+    <div id="request-modal-panel" style="position:relative; width:100%; max-width:32rem; overflow:hidden; border-radius:2rem; background:#fff; padding:1.5rem; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25); box-shadow:0 0 0 1px #e6e5e2; opacity:0; transform:translateY(28px);" onclick="event.stopPropagation()">
+      <button onclick="closeModal(event)" style="position:absolute; right:1rem; top:1rem; width:2.25rem; height:2.25rem; display:grid; place-items:center; border-radius:9999px; background:#f1f0ee; color:rgba(17,17,17,.6); transition:all 0.2s;" onmouseover="this.style.background='#e3e2df'; this.style.color='#111'" onmouseout="this.style.background='#f1f0ee'; this.style.color='rgba(17,17,17,.6)'">
+        <svg class="stroke-icon" viewBox="0 0 24 24" style="width:1em;height:1em;"><path d="M4 4l16 16M20 4 4 20"/></svg>
+      </button>
+      
+      <div id="modal-form-state">
+        <div style="margin-bottom:1.5rem; display:flex; flex-direction:column; gap:.375rem;">
+          <div style="display:inline-flex; align-items:center; gap:.5rem; font-size:.875rem; font-weight:500; color:rgba(17,17,17,.6);">
+            <span style="width:0.375rem; height:0.375rem; background:#b15f2c; border-radius:9999px;"></span>
+            Заказать проект
+          </div>
+          <h2 class="modal-h2" style="font-size:1.5rem; font-weight:600; letter-spacing:-.01em;">Расскажите о вашей задаче.</h2>
+        </div>
+        <form id="contact-form" style="display:flex; flex-direction:column; gap:1rem;">
+          <label>
+            <div style="font-size:.75rem; font-weight:500; text-transform:uppercase; letter-spacing:.025em; color:rgba(17,17,17,.5); margin-bottom:0.25rem;">Имя</div>
+            <input type="text" required placeholder="Ваше имя" class="modal-input" />
+          </label>
+          <label>
+            <div style="font-size:.75rem; font-weight:500; text-transform:uppercase; letter-spacing:.025em; color:rgba(17,17,17,.5); margin-bottom:0.25rem;">Email</div>
+            <input type="email" required placeholder="you@company.com" class="modal-input" />
+          </label>
+          <label>
+            <div style="font-size:.75rem; font-weight:500; text-transform:uppercase; letter-spacing:.025em; color:rgba(17,17,17,.5); margin-bottom:0.25rem;">Проект</div>
+            <textarea required rows="4" style="resize:none;" placeholder="Пара слов о проекте, задачах и бюджете." class="modal-input"></textarea>
+          </label>
+          <div class="modal-bottom" style="margin-top:.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+            <div style="font-size:.75rem; color:rgba(17,17,17,.45);">Отвечу в течение одного рабочего дня.</div>
+            <button type="submit" class="pill-btn variant-dark">
+              <div class="pill-inner has-arrow">
+                <span id="submit-btn-label">Отправить</span>
+                <div class="pill-badge"><svg class="stroke-icon arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+              </div>
+            </button>
+          </div>
+        </form>
+      </div>
+      
+      <div id="modal-success-state" style="display:none; flex-direction:column; align-items:center; text-align:center; padding-block:2rem; gap:1rem;">
+        <div style="width:3.5rem; height:3.5rem; display:grid; place-items:center; border-radius:9999px; background:#0a0a0a; color:#cf8047; font-size:1.5rem;">
+          <svg viewBox="0 0 48 48" style="width:1em; height:1em;"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+        </div>
+        <h2 style="font-size:1.5rem; font-weight:600;">Заявка принята</h2>
+        <p style="max-width:32ch; font-size:.875rem; color:rgba(17,17,17,.6);">Спасибо за обращение - я свяжусь с вами в течение рабочего дня.</p>
+        <button type="button" onclick="closeModal(event)" class="pill-btn variant-dark" style="margin-top:0.5rem;">
+          <div class="pill-inner">Закрыть</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+  { "imports": { "lenis": "https://unpkg.com/lenis@1.3.23/dist/lenis.mjs" } }
+  </script>
+  <script type="module">
+    import Lenis from 'lenis';
+
+    function applyAdaptiveGrid(){
+      const FONT_BASE = 16, baseWidth = 1920, coef = 0.6666;
+      const w = window.innerWidth;
+      const widthReduction = ((baseWidth - w) / baseWidth) * 100;
+      const size = FONT_BASE - (FONT_BASE * (widthReduction * coef)) / 100;
+      if (size > FONT_BASE) document.documentElement.style.fontSize = size + 'px';
+      else document.documentElement.style.removeProperty('font-size');
+    }
+    applyAdaptiveGrid(); addEventListener('resize', applyAdaptiveGrid);
+
+    window.scrollTo(0, 0);
+    const lenis = new Lenis({ smoothWheel: true });
+    function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+
+    let scrollEnabled = true;
+    window.stopScroll = () => {
+      if(!scrollEnabled) return;
+      scrollEnabled = false;
+      lenis.stop();
+      document.documentElement.style.position = 'relative';
+      document.documentElement.style.overflow = 'hidden';
+      document.documentElement.style.height = '100%';
+    };
+    window.startScroll = () => {
+      if(scrollEnabled) return;
+      scrollEnabled = true;
+      lenis.start();
+      document.documentElement.style.removeProperty('position');
+      document.documentElement.style.removeProperty('overflow');
+      document.documentElement.style.removeProperty('height');
+    };
+
+    window.scrollToId = (id) => {
+      const el = document.getElementById(id);
+      if(!el) return;
+      lenis.stop();
+      setTimeout(() => {
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset, behavior: 'smooth' });
+        setTimeout(() => lenis.start(), 100);
+      }, 50);
+    };
+
+    function animateSpring(config, callback, onComplete) {
+      let { tension, friction } = config;
+      let v = 0, x = 0, target = 1;
+      let lastTime = performance.now();
+      
+      function step(time) {
+        let dt = (time - lastTime) / 1000;
+        lastTime = time;
+        if (dt > 0.064) dt = 0.064;
+        
+        let accel = tension * (target - x) - friction * v;
+        v += accel * dt;
+        x += v * dt;
+        
+        callback(x);
+        
+        if (Math.abs(target - x) < 0.001 && Math.abs(v) < 0.001) {
+          callback(target);
+          if(onComplete) onComplete();
+        } else {
+          requestAnimationFrame(step);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    const easeInOutCubic = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+    const easeOutQuart = t => 1 - Math.pow(1 - t, 4);
+
+    stopScroll();
+    const loaderProgress = document.getElementById('loader-progress');
+    const loaderCount = document.getElementById('loader-count');
+    const loaderPanel = document.getElementById('page-loader');
+    const loaderContent = document.getElementById('loader-content');
+
+    let loaderStartTime = performance.now();
+    const FILL_MS = 1300;
+    let introReady = false;
+
+    function tickLoader(time) {
+      let elapsed = time - loaderStartTime;
+      let t = Math.min(elapsed / FILL_MS, 1);
+      let p = Math.round(easeInOutCubic(t) * 100);
+      
+      loaderProgress.style.width = p + '%';
+      loaderCount.textContent = p.toString().padStart(3, '0');
+      
+      if (t < 1) {
+        requestAnimationFrame(tickLoader);
+      } else {
+        animateSpring({tension:220, friction:30}, (val) => {
+          loaderPanel.style.transform = `translateY(${-val * 100}%)`;
+        }, () => {
+          introReady = true;
+          startScroll();
+          loaderPanel.remove();
+          triggerHeroReveals();
+        });
+        
+        let fadeStartTime = performance.now();
+        function fadeContent(time) {
+          let ft = Math.min((time - fadeStartTime)/600, 1);
+          let e = easeOutCubic(ft);
+          loaderContent.style.opacity = 1 - e;
+          loaderContent.style.transform = `translateY(${-12 * e}px)`;
+          if (ft < 1) requestAnimationFrame(fadeContent);
+        }
+        requestAnimationFrame(fadeContent);
+      }
+    }
+    requestAnimationFrame(tickLoader);
+
+    const styleEl = document.createElement('style');
+    styleEl.textContent = `
+      .reveal-line-wrap { overflow: hidden; display: inline-block; vertical-align: top; }
+      .reveal-line-inner { display: inline-block; transform: translateY(100%); opacity: 0; }
+      .reveal-word-wrap { overflow: hidden; display: inline-block; vertical-align: top; margin-right: 0.25em; }
+      .reveal-word-inner { display: inline-block; transform: translateY(24px); opacity: 0; }
+    `;
+    document.head.appendChild(styleEl);
+
+    function splitLines(selector) {
+      document.querySelectorAll(selector).forEach(el => {
+        let lines = [];
+        if(el.classList.contains('hero-h1')) {
+          lines = ["Сайт - это не код,", "это инструмент,", "который продает"];
+        } else if (el.classList.contains('services-h2')) {
+          lines = ["Зачем вам нужен сайт?"];
+        } else if (el.classList.contains('stats-h2')) {
+          lines = ["Факты вместо долгих слов."];
+        } else if (el.classList.contains('reveal-lines-footer')) {
+          lines = ["Готовы обсудить проект?", "Давайте начнем."];
+        } else {
+          lines = [el.textContent.trim()];
+        }
+        
+        el.innerHTML = '';
+        lines.forEach(line => {
+          const wrap = document.createElement('span');
+          wrap.className = 'reveal-line-wrap';
+          const inner = document.createElement('span');
+          inner.className = 'reveal-line-inner';
+          inner.textContent = line + (line.endsWith(' ') ? '' : ' ');
+          wrap.appendChild(inner);
+          el.appendChild(wrap);
+          el.appendChild(document.createTextNode(' '));
+        });
+      });
+    }
+
+    function splitWords(el, text) {
+      el.innerHTML = '';
+      const words = text.split(' ');
+      words.forEach(w => {
+        const wrap = document.createElement('span');
+        wrap.className = 'reveal-word-wrap';
+        const inner = document.createElement('span');
+        inner.className = 'reveal-word-inner';
+        inner.textContent = w;
+        wrap.appendChild(inner);
+        el.appendChild(wrap);
+      });
+    }
+
+    splitLines('.hero-h1');
+    splitLines('.services-h2');
+    splitLines('.stats-h2');
+    splitLines('.reveal-lines-footer');
+
+    const aboutH2 = document.getElementById('about-statement');
+    if(aboutH2) {
+      splitWords(aboutH2, "Качественный дизайн и безупречный фронтенд формируют доверие, выделяют вас среди конкурентов и напрямую влияют на продажи.");
+      const inners = aboutH2.querySelectorAll('.reveal-word-inner');
+      for(let i=10; i<inners.length; i++) {
+        inners[i].style.color = '#8d8d8d';
+      }
+    }
+
+    function triggerHeroReveals() {
+      setTimeout(() => {
+        document.getElementById('header').style.transition = 'opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1)';
+        document.getElementById('header').style.opacity = '1';
+        document.getElementById('header').style.transform = 'translateY(0)';
+      }, 150);
+      
+      setTimeout(() => {
+        const eyebrow = document.querySelector('.hero-eyebrow');
+        eyebrow.style.transition = 'opacity 0.7s ease-out, transform 0.7s ease-out';
+        eyebrow.style.opacity = '1';
+        eyebrow.style.transform = 'translateY(0)';
+      }, 200);
+
+      setTimeout(() => {
+        const lines = document.querySelectorAll('.hero-h1 .reveal-line-inner');
+        lines.forEach((l, i) => {
+          l.style.transition = `opacity 900ms cubic-bezier(.215,.61,.355,1) ${i * 120}ms, transform 900ms cubic-bezier(.215,.61,.355,1) ${i * 120}ms`;
+          l.style.opacity = '1';
+          l.style.transform = 'translateY(0)';
+        });
+      }, 250);
+
+      setTimeout(() => {
+        const watermark = document.getElementById('hero-watermark');
+        watermark.style.transition = 'opacity 0.7s ease-out, transform 0.7s ease-out';
+        watermark.style.opacity = '0.4';
+        watermark.style.transform = 'translateY(0)';
+      }, 300);
+
+      setTimeout(() => {
+        const card = document.getElementById('hero-card');
+        card.style.transition = 'opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1)';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0) scale(1)';
+      }, 400);
+
+      setTimeout(() => {
+        const partners = document.getElementById('hero-partners');
+        partners.style.transition = 'opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1)';
+        partners.style.opacity = '1';
+        partners.style.transform = 'translateY(0)';
+      }, 550);
+
+      setTimeout(() => {
+        const rating = document.querySelector('.hero-rating');
+        rating.style.transition = 'opacity 0.7s ease-out';
+        rating.style.opacity = '1';
+      }, 650);
+
+      setTimeout(() => {
+        const cta = document.querySelector('.hero-cta');
+        cta.style.transition = 'opacity 0.7s ease-out';
+        cta.style.opacity = '1';
+      }, 750);
+
+      setTimeout(() => {
+        const status = document.getElementById('hero-status');
+        status.style.transition = 'opacity 0.7s ease-out';
+        status.style.opacity = '1';
+      }, 900);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          
+          if (entry.target.classList.contains('reveal-lines') || entry.target.classList.contains('reveal-lines-footer')) {
+            const lines = entry.target.querySelectorAll('.reveal-line-inner');
+            const stagger = entry.target.classList.contains('reveal-lines-footer') ? 100 : 0;
+            lines.forEach((l, i) => {
+              let delay = (parseInt(entry.target.getAttribute('data-delay')) || 0) + (i * stagger);
+              l.style.transition = `opacity 900ms cubic-bezier(.215,.61,.355,1) ${delay}ms, transform 900ms cubic-bezier(.215,.61,.355,1) ${delay}ms`;
+              l.style.opacity = '1';
+              l.style.transform = 'translateY(0)';
+            });
+          }
+
+          if (entry.target.id === 'about-statement') {
+            const words = entry.target.querySelectorAll('.reveal-word-inner');
+            words.forEach((w, i) => {
+              w.style.transition = `opacity 700ms cubic-bezier(.165,.84,.44,1) ${i * 35}ms, transform 700ms cubic-bezier(.165,.84,.44,1) ${i * 35}ms`;
+              w.style.opacity = '1';
+              w.style.transform = 'translateY(0)';
+            });
+          }
+
+          const delay = parseInt(entry.target.getAttribute('data-delay') || '0');
+          const transformBase = entry.target.getAttribute('data-reveal') || '';
+          if(transformBase) {
+            entry.target.style.transition = `opacity 0.8s cubic-bezier(.16,1,.3,1) ${delay}ms, transform 0.8s cubic-bezier(.16,1,.3,1) ${delay}ms`;
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0) scale(1)';
+          }
+          
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal-el, .reveal-lines, .reveal-lines-footer, #about-statement').forEach(el => {
+      const transformBase = el.getAttribute('data-reveal') || '';
+      if(transformBase) {
+        el.style.opacity = '0';
+        if(transformBase.includes('translateY 12px')) el.style.transform = 'translateY(12px)';
+        else if(transformBase.includes('translateY 28px')) el.style.transform = 'translateY(28px)';
+        else if(transformBase.includes('translateY 48px')) el.style.transform = 'translateY(48px)';
+        else if(transformBase.includes('translateY 24px')) el.style.transform = 'translateY(24px)';
+        else if(transformBase.includes('translateY 40px')) el.style.transform = 'translateY(40px) scale(0.99)';
+        else if(transformBase.includes('translateY 20px')) el.style.transform = 'translateY(20px)';
+      }
+      observer.observe(el);
+    });
+
+    function updateClock() {
+      const now = new Date();
+      let h = now.getHours();
+      let m = now.getMinutes().toString().padStart(2, '0');
+      let ampm = h >= 12 ? 'pm' : 'am';
+      h = h % 12 || 12;
+      const timeStr = `${h}:${m}${ampm}`;
+      
+      const months = ["Января", "Февраля", "Марта", "Апреля", "Мая", "Июня", "Июля", "Августа", "Сентября", "Октября", "Ноября", "Декабря"];
+      const dateStr = `${now.getDate()} ${months[now.getMonth()]}, ${now.getFullYear()}`;
+      
+      const lt = document.getElementById('live-time');
+      const ld = document.getElementById('live-date');
+      const nlt = document.getElementById('nav-live-time');
+      
+      if(lt) lt.textContent = timeStr;
+      if(ld) ld.textContent = dateStr;
+      if(nlt) nlt.textContent = timeStr;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    const heroItems = [
+      {caption:"Захват внимания", title:"Визуальное влияние"},
+      {caption:"UX/UI", title:"Фокус на конверсии"},
+      {caption:"Frontend", title:"Идеальный код"}
+    ];
+    let heroCardIndex = 0;
+    const cardContent = document.getElementById('hero-card-content');
+    const cardDots = document.getElementById('hero-card-dots').children;
+
+    function renderHeroCard(oldIndex, newIndex, dir) {
+      for(let i=0; i<cardDots.length; i++) {
+        if(i === newIndex) {
+          cardDots[i].style.width = '1rem';
+          cardDots[i].style.background = 'rgba(17,17,17,.7)';
+        } else {
+          cardDots[i].style.width = '.375rem';
+          cardDots[i].style.background = 'rgba(17,17,17,.2)';
+        }
+      }
+
+      const oldEl = cardContent.firstElementChild;
+      
+      const newEl = document.createElement('div');
+      newEl.style.position = 'absolute';
+      newEl.style.inset = '0';
+      newEl.style.display = 'flex';
+      newEl.style.flexDirection = 'column';
+      
+      const caption = document.createElement('div');
+      caption.style.fontSize = '.65rem';
+      caption.style.fontWeight = '500';
+      caption.style.textTransform = 'uppercase';
+      caption.style.letterSpacing = '.05em';
+      caption.style.color = 'rgba(17,17,17,.45)';
+      caption.textContent = heroItems[newIndex].caption;
+      
+      const title = document.createElement('div');
+      title.style.maxWidth = '8rem';
+      title.style.fontSize = '.875rem';
+      title.style.fontWeight = '500';
+      title.style.lineHeight = '1.35';
+      title.style.marginTop = '0.25rem';
+      title.textContent = heroItems[newIndex].title;
+      
+      newEl.appendChild(caption);
+      newEl.appendChild(title);
+      
+      if (oldEl) {
+        oldEl.style.transition = 'opacity 0.4s ease-out, transform 0.4s cubic-bezier(.2,.8,.2,1)';
+        oldEl.style.opacity = '0';
+        oldEl.style.transform = `translateY(${dir * -14}px)`;
+        setTimeout(() => oldEl.remove(), 400);
+      }
+      
+      newEl.style.opacity = '0';
+      newEl.style.transform = `translateY(${dir * 14}px)`;
+      cardContent.appendChild(newEl);
+      
+      newEl.getBoundingClientRect();
+      newEl.style.transition = 'opacity 0.4s ease-out, transform 0.4s cubic-bezier(.2,.8,.2,1)';
+      newEl.style.opacity = '1';
+      newEl.style.transform = 'translateY(0)';
+    }
+    renderHeroCard(0, 0, 1);
+
+    window.nextHeroCard = (e) => {
+      if(e) e.stopPropagation();
+      let next = (heroCardIndex + 1) % 3;
+      renderHeroCard(heroCardIndex, next, 1);
+      heroCardIndex = next;
+    };
+    window.prevHeroCard = (e) => {
+      if(e) e.stopPropagation();
+      let next = (heroCardIndex + 2) % 3;
+      renderHeroCard(heroCardIndex, next, -1);
+      heroCardIndex = next;
+    };
+
+    const navOverlay = document.getElementById('nav-overlay');
+    const navItems = document.querySelectorAll('.nav-overlay-item');
+    window.openMenu = () => {
+      navOverlay.style.display = 'flex';
+      navOverlay.getBoundingClientRect();
+      stopScroll();
+      navOverlay.style.transition = 'opacity 0.4s ease-out';
+      navOverlay.style.opacity = '1';
+      
+      navItems.forEach((el, i) => {
+        el.style.transitionDelay = `${i*45 + 80}ms`;
+        el.classList.add('is-visible');
+      });
+      
+      document.addEventListener('keydown', handleEscMenu);
+    };
+    window.closeMenu = () => {
+      navItems.forEach(el => {
+        el.style.transitionDelay = '0ms';
+        el.classList.remove('is-visible');
+      });
+      navOverlay.style.opacity = '0';
+      setTimeout(() => {
+        navOverlay.style.display = 'none';
+        startScroll();
+      }, 400);
+      document.removeEventListener('keydown', handleEscMenu);
+    };
+    function handleEscMenu(e) { if(e.key === 'Escape') closeMenu(); }
+
+    const modalBackdrop = document.getElementById('request-modal-backdrop');
+    const modalPanel = document.getElementById('request-modal-panel');
+    const formState = document.getElementById('modal-form-state');
+    const successState = document.getElementById('modal-success-state');
+    const contactForm = document.getElementById('contact-form');
+    const submitBtnLabel = document.getElementById('submit-btn-label');
+
+    window.openModal = () => {
+      modalBackdrop.style.display = 'flex';
+      modalBackdrop.getBoundingClientRect();
+      stopScroll();
+      
+      modalBackdrop.style.transition = 'opacity 0.4s ease-out';
+      modalBackdrop.style.opacity = '1';
+      
+      modalPanel.style.transition = 'opacity 0.4s ease-out, transform 0.4s cubic-bezier(.2,.8,.2,1)';
+      modalPanel.style.opacity = '1';
+      modalPanel.style.transform = 'translateY(0)';
+      
+      document.addEventListener('keydown', handleEscModal);
+    };
+    window.closeModal = (e) => {
+      if(e) e.stopPropagation();
+      modalBackdrop.style.opacity = '0';
+      modalPanel.style.transform = 'translateY(18px)';
+      modalPanel.style.opacity = '0';
+      
+      setTimeout(() => {
+        modalBackdrop.style.display = 'none';
+        modalPanel.style.transform = 'translateY(28px)';
+        startScroll();
+        
+        formState.style.display = 'block';
+        successState.style.display = 'none';
+        contactForm.reset();
+        submitBtnLabel.textContent = 'Отправить';
+      }, 400);
+      document.removeEventListener('keydown', handleEscModal);
+    };
+    function handleEscModal(e) { if(e.key === 'Escape') closeModal(); }
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitBtnLabel.textContent = 'Отправка...';
+      setTimeout(() => {
+        formState.style.display = 'none';
+        successState.style.display = 'flex';
+      }, 600);
+    });
+
+    const statWrappers = document.querySelectorAll('.stat-number-wrapper');
+    let viewportHeight = window.innerHeight;
+    window.addEventListener('resize', () => viewportHeight = window.innerHeight);
+
+    lenis.on('scroll', (e) => {
+      statWrappers.forEach(wrap => {
+        const rect = wrap.getBoundingClientRect();
+        const startY = viewportHeight;
+        const endY = viewportHeight / 2 - rect.height / 2;
+        
+        let progress = (startY - rect.top) / (startY - endY);
+        progress = Math.max(0, Math.min(1, progress));
+        
+        const countEl = wrap.querySelector('.stat-count');
+        if(countEl) {
+          const target = parseInt(countEl.getAttribute('data-target'), 10);
+          countEl.textContent = Math.round(progress * target);
+        }
+      });
+    });
+
+    const canvas = document.getElementById('hero-canvas');
+    if(canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const ctx = canvas.getContext('2d');
+      const container = canvas.parentElement;
+      
+      const coverCanvas = document.createElement('canvas');
+      const coverCtx = coverCanvas.getContext('2d');
+      
+      const brushCanvas = document.createElement('canvas');
+      const brushCtx = brushCanvas.getContext('2d');
+      
+      const imgAfterSrc = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/before.jpg';
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let brushRadius = 143;
+      let decay = 0.016;
+      
+      let points = [];
+      let idle = 0;
+      let lastPoint = null;
+      
+      function resizeCanvas() {
+        const rect = container.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        
+        coverCanvas.width = rect.width * dpr;
+        coverCanvas.height = rect.height * dpr;
+        
+        let radius = brushRadius * dpr;
+        let diam = Math.ceil(radius * 2);
+        brushCanvas.width = diam;
+        brushCanvas.height = diam;
+        
+        if(img.complete && img.naturalWidth) {
+          drawCover();
+        }
+      }
+      
+      function drawCover() {
+        const wr = coverCanvas.width / img.naturalWidth;
+        const hr = coverCanvas.height / img.naturalHeight;
+        const ratio = Math.max(wr, hr);
+        const nw = img.naturalWidth * ratio;
+        const nh = img.naturalHeight * ratio;
+        const nx = (coverCanvas.width - nw) / 2;
+        const ny = (coverCanvas.height - nh) / 2;
+        coverCtx.drawImage(img, nx, ny, nw, nh);
+      }
+      
+      img.onload = () => {
+        resizeCanvas();
+      };
+      img.src = imgAfterSrc;
+      
+      window.addEventListener('resize', () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        resizeCanvas();
+      });
+      resizeCanvas();
+      
+      window.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = (e.clientX - rect.left) * dpr;
+        const cy = (e.clientY - rect.top) * dpr;
+        let radius = brushRadius * dpr;
+        
+        if(cx < -radius || cy < -radius || cx > canvas.width + radius || cy > canvas.height + radius) {
+          lastPoint = null;
+          return;
+        }
+        
+        if(!lastPoint) {
+          points.push({x: cx, y: cy});
+        } else {
+          const dist = Math.hypot(cx - lastPoint.x, cy - lastPoint.y);
+          const step = Math.max(radius * 0.3, 1);
+          const n = Math.min(Math.ceil(dist / step), 60);
+          for(let i=1; i<=n; i++) {
+            points.push({
+              x: lastPoint.x + (cx - lastPoint.x) * (i/n),
+              y: lastPoint.y + (cy - lastPoint.y) * (i/n)
+            });
+          }
+        }
+        lastPoint = {x: cx, y: cy};
+      });
+      
+      function renderLiquid() {
+        if (points.length > 0) idle = 0;
+        else idle++;
+        
+        if (idle <= 120) {
+          let fade = (points.length > 0) ? decay : Math.min(decay + idle * 0.004, 0.5);
+          
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.fillStyle = `rgba(0,0,0,${fade})`;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          
+          if (points.length > 0) {
+            let radius = brushRadius * dpr;
+            let diam = Math.ceil(radius * 2);
+            
+            points.forEach(p => {
+              brushCtx.clearRect(0, 0, diam, diam);
+              
+              brushCtx.globalCompositeOperation = 'source-over';
+              let grad = brushCtx.createRadialGradient(radius, radius, 0, radius, radius, radius);
+              grad.addColorStop(0, 'rgba(255,255,255,1)');
+              grad.addColorStop(0.55, 'rgba(255,255,255,0.82)');
+              grad.addColorStop(1, 'rgba(255,255,255,0)');
+              brushCtx.fillStyle = grad;
+              brushCtx.fillRect(0, 0, diam, diam);
+              
+              brushCtx.globalCompositeOperation = 'source-in';
+              brushCtx.drawImage(coverCanvas, p.x - radius, p.y - radius, diam, diam, 0, 0, diam, diam);
+              
+              ctx.globalCompositeOperation = 'source-over';
+              ctx.drawImage(brushCanvas, p.x - radius, p.y - radius);
+            });
+            points = [];
+          }
+          
+          if (idle === 120) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        requestAnimationFrame(renderLiquid);
+      }
+      requestAnimationFrame(renderLiquid);
+    }
+  </script>
+</body>
+</html>
